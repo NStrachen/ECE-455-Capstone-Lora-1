@@ -4,6 +4,13 @@ This repository contains the firmware and dashboard for a low-cost, open-source 
 
 The RAK11310 firmware is based on Meshtastic. The custom sensor integration is in `src/modules/RS485TelemetryModule.cpp` and `src/DriverDS18B20.cpp`; board-specific pins and timing are in `variants/rp2040/rak11310/variant.h`. The local dashboard is `examples/app.py`; it stores telemetry in SQLite and presents nodes, sensor readings, and map views in a browser.
 
+## Documentation
+- `firmware` is the PIO PROJECT ROOT, and contains all files relevant to RAK firmware code as well as the web app.
+- `firmware/examples/app.py` is the Python web app. It is a single-file application that includes the entire source code. Requires an sqlite3 database.
+- `firmware/src/modules/RS485TelemetryModule.cpp`(`.h`) houses the logic for the main operation cycle and for interfacing with Modbus RTU. Includes abstracted functions for reading and writing to the Y4000 and SEN0657 sensors.
+- `firmware/src/DriverDS18B20.cpp`(`.h`) is the 1-Wire interface used to interact with the DS18B20 temperature string.
+- `firmware/protobufs/meshtastic/temp_string.proto` + `firmware/protobufs/meshtastic/temp_string.proto` created to define a new protobuf dedicated to temp string readings, since an array of temperature values doesn't really fit nicely into any of the existing protobufs native to Meshtastic. Use protoc with nanopb to generate necessary python and C++ files for the firmware and web app (at `firmware/src/mesh/generated/meshtastic/temp_string.pb.cpp`(`.h`) and `firmware/examples/meshtastic_custom` respectively).
+
 ## Hardware
 
 - RAK WisBlock RAK11310 board with SX1262 LoRa radio
