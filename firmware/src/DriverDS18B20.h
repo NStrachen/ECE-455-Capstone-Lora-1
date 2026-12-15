@@ -13,9 +13,10 @@ class DriverDS18B20 {
     static void init();
     static float readOneTemperature(size_t idx, bool controlPower = false);
     static bool readAllTemperatures(float* temps, bool controlPower = false);
+    static bool getDeviceAddresses();
 
   private:
     static OneWire oneWire;
     static DallasTemperature sensors;
-    static const DeviceAddress ECE455_DS18B20_ADDRESSES[];
+    inline static DeviceAddress* ECE455_DS18B20_ADDRESSES = nullptr;
 };

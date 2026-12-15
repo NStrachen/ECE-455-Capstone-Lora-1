@@ -44,7 +44,7 @@ static_assert(RS485_SENSOR_POWER_PIN != PIN_GPS_EN, "sensor rail switch must not
 // Sensor rail duty cycle; adjust these durations for the deployment.
 #define RS485_SENSOR_WARMUP_MS (30UL * 1000UL) // XX seconds is sufficient for the DFRobot SEN0657 Weather Station to stabilize
 #define RS485_SENSOR_POWER_ON_DURATION_MS (35UL * 1000UL)   // XX seconds is sufficient for the DFRobot SEN0657 Weather Station to complete a measurement cycle
-#define RS485_SENSOR_POWER_OFF_DURATION_MS (2UL * 60UL * 1000UL) // Two minutes between sensor measurement cycles // TODO - change to 30min for prod
+#define RS485_SENSOR_POWER_OFF_DURATION_MS (30UL * 60UL * 1000UL) // Thirty minutes between sensor measurement cycles // TODO - change to 30min for prod
 #define RS485_SENSOR_INITIAL_DELAY_MS (1UL * 1000UL) // 1 second delay before the first sensor power-on to allow the mesh stack to initialize
 
 // Set to 1 to broadcast synthetic telemetry for LoRa link testing without attached sensors.
