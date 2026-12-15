@@ -24,9 +24,9 @@
 
 #define DETECTION_SENSOR_EN 28
 
-// Broadcast device metrics over LoRa every two minutes.
+// Broadcast device metrics over LoRa every 30 minutes.
 #define USERPREFS_CONFIG_DEVICE_TELEMETRY_ENABLED true
-#define USERPREFS_CONFIG_DEVICE_TELEM_UPDATE_INTERVAL 120 // time in seconds between telemetry broadcasts
+#define USERPREFS_CONFIG_DEVICE_TELEM_UPDATE_INTERVAL 1800 // time in seconds between telemetry broadcasts
 
 #define HAS_GPS 1
 #define GPS_SERIAL_PORT Serial1

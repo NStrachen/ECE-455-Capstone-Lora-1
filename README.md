@@ -182,9 +182,45 @@ The RS485 bus communicates over Modbus RTU on `Serial1` (`GPIO0` TX, `GPIO1` RX,
 
 Edit [firmware/variants/rp2040/rak11310/variant.h](firmware/variants/rp2040/rak11310/variant.h), rebuild, and reflash after changes.
 
+### Automatic Meshtastic preferences
+
+The custom firmware is configured through [firmware/userPrefs.jsonc](firmware/userPrefs.jsonc). Rebuilding and flashing this repository now applies the following factory defaults:
+
+| Meshtastic setting | Automatic value |
+| --- | --- |
+| Region | `United States (US)` |
+| LoRa modem preset | `Long Fast` |
+| Use preset | Enabled |
+| Primary channel | One channel, with the shared private PSK already stored in `userPrefs.jsonc` |
+| Precise position | Enabled on the primary channel with precision `32` |
+| GPS mode | Enabled |
+| Smart position broadcast | Disabled |
+| GPS/update interval | `120` seconds (2 minutes) |
+| Position broadcast interval | `120` seconds (2 minutes) |
+| Device telemetry | Enabled every `1800` seconds (30 minutes) |
+| Power telemetry | Enabled every `1800` seconds (30 minutes) |
+
+These values are factory defaults: they are used on the first boot and after a factory reset. They do **not** overwrite a setting that is already saved in the board's NVS storage. After flashing onto a previously configured board, use the Meshtastic app to perform a factory reset or confirm the exact settings below.
+
+For a uniform fleet with unique names:
+
+1. Flash the custom firmware onto every node.
+2. In the Meshtastic app, open the node being configured.
+3. Under **Radio Configuration > Device**, set **Role** to `Sensor` unless a different role is required.
+4. Under **Radio Configuration > LoRa**, set Region to `US`, **Modem Preset** to `Long Fast`, and enable **Use Preset**.
+5. Under **Radio Configuration > Position**, set **GPS Enabled**, disable **Smart Position**, and set **GPS Update Interval** to `2 minutes` while testing.
+6. Under **Radio Configuration > Telemetry**, enable **Device Metrics** and set the **Device Metrics Update Interval** to `30 minutes`. Also enable and set **Power Metrics** to `30 minutes` if those controls are available for the installed app version.
+7. Open **Channels**, select the primary channel, and confirm it has the same private PSK and enable Precise Position so that GPS values aren't offset when sent over the mesh. Do not set a public or default PSK.
+8. Set a unique **Owner / Long Name** and **Short Name** for each physical node. 
+9. Save the settings and verify the node restarts.
+
+> Node-name example: `LoRa1-Node1`. Set the short name to a distinguishable 4-character value such as `L1N1`.
+
+
 | Setting | Purpose |
 | --- | --- |
 | `USERPREFS_CONFIG_DEVICE_TELEM_UPDATE_INTERVAL` | Time in seconds between Meshtastic device-metrics broadcasts. |
+| `USERPREFS_CONFIG_POWER_TELEM_UPDATE_INTERVAL` | Time in seconds between Meshtastic power-metrics broadcasts. |
 | `RS485_SENSOR_WARMUP_MS` | Delay after sensor power turns on before sensor polling begins. |
 | `RS485_SENSOR_POWER_ON_DURATION_MS` | How long the RS485 sensor rail remains powered. |
 | `RS485_SENSOR_POWER_OFF_DURATION_MS` | Delay after a sensor measurement before the next cycle. |

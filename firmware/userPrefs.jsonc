@@ -120,5 +120,22 @@
   // "USERPREFS_UI_TEST_LOG": "true", // Test-only: emits `Screen: frame N/M name=... reason=...` log per UI transition (for the meshtastic-mcp ui test tier); off in release builds.
   "USERPREFS_RINGTONE_RTTTL": "24:d=32,o=5,b=565:f6,p,f6,4p,p,f6,p,f6,2p,p,b6,p,b6,p,b6,p,b6,p,b,p,b,p,b,p,b,p,b,p,b,p,b,p,b,1p.,2p.,p",
   // "USERPREFS_NETWORK_IPV6_ENABLED": "1",
+  "USERPREFS_CHANNELS_TO_WRITE": "1",
+  "USERPREFS_CHANNEL_0_PSK": "{ 0xa1, 0xd8, 0xbc, 0x00, 0x8e, 0x74, 0xce, 0x5f, 0x16, 0x4c, 0xf8, 0x6e, 0xa0, 0x00, 0xad, 0x82, 0x21, 0x44, 0xc8, 0x8c, 0x4f, 0x31, 0x96, 0xef, 0x3b, 0xdb, 0xb3, 0xbd, 0xd4, 0x7a, 0x89, 0xdb }",
+  "USERPREFS_CHANNEL_0_NAME": "",
+  "USERPREFS_CHANNEL_0_PRECISION": "32",
+  "USERPREFS_CHANNEL_0_IS_MUTED": "false",
+  "USERPREFS_CHANNEL_0_UPLINK_ENABLED": "false",
+  "USERPREFS_CHANNEL_0_DOWNLINK_ENABLED": "false",
+  "USERPREFS_CONFIG_LORA_REGION": "meshtastic_Config_LoRaConfig_RegionCode_US",
+  "USERPREFS_LORACONFIG_USE_PRESET": "true",
+  "USERPREFS_LORACONFIG_MODEM_PRESET": "meshtastic_Config_LoRaConfig_ModemPreset_LONG_FAST",
+  "USERPREFS_CONFIG_GPS_MODE": "meshtastic_Config_PositionConfig_GpsMode_ENABLED",
+  "USERPREFS_CONFIG_SMART_POSITION_ENABLED": "false",
+  "USERPREFS_CONFIG_GPS_UPDATE_INTERVAL": "120",
+  "USERPREFS_CONFIG_POSITION_BROADCAST_INTERVAL": "120",
+  "USERPREFS_CONFIG_DEVICE_TELEMETRY_ENABLED": "true",
+  "USERPREFS_CONFIG_DEVICE_TELEM_UPDATE_INTERVAL": "1800",
+  "USERPREFS_CONFIG_POWER_TELEM_UPDATE_INTERVAL": "1800",
   "USERPREFS_TZ_STRING": "tzplaceholder                                         "
 }

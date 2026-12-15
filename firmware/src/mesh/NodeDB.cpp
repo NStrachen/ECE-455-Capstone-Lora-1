@@ -1766,7 +1766,11 @@ void NodeDB::initModuleConfigIntervals()
     moduleConfig.telemetry.air_quality_screen_enabled = USERPREFS_CONFIG_AQ_SCREEN_ENABLED;
 #endif
 
+#ifdef USERPREFS_CONFIG_POWER_TELEM_UPDATE_INTERVAL
+    moduleConfig.telemetry.power_update_interval = USERPREFS_CONFIG_POWER_TELEM_UPDATE_INTERVAL;
+#else
     moduleConfig.telemetry.power_update_interval = 0;
+#endif
     moduleConfig.telemetry.health_update_interval = 0;
     moduleConfig.neighbor_info.update_interval = 0;
     moduleConfig.paxcounter.paxcounter_update_interval = 0;
